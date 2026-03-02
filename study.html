@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>学习管理 - 大学生日常计划</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dark-mode.css">
+</head>
+<body class="light">
+    <!-- 导航栏 -->
+    <nav class="nav">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">📅 大学生日常计划</a>
+            <div class="nav-menu">
+                <a href="index.html" class="nav-item">首页</a>
+                <a href="tasks.html" class="nav-item">任务管理</a>
+                <a href="calendar.html" class="nav-item">日历视图</a>
+                <a href="study.html" class="nav-item active">学习管理</a>
+                <a href="social.html" class="nav-item">社交协作</a>
+                <a href="goals.html" class="nav-item">伟大目标</a>
+                <a href="reflections.html" class="nav-item">事后反思</a>
+                <a href="stats.html" class="nav-item">数据统计</a>
+                <a href="ai.html" class="nav-item">智能助手</a>
+            </div>
+            <div class="flex gap-4">
+                <button id="theme-toggle" class="btn btn-outline">
+                    🌙 切换主题
+                </button>
+                <button id="backup-btn" class="btn btn-primary">
+                    💾 导出数据
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 学习管理内容 -->
+    <div class="container">
+        <div class="page-header">
+            <h1 class="page-title">📚 学习管理</h1>
+            <p class="page-subtitle">管理作业、考试和复习计划</p>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- 作业与考试 -->
+            <div class="card">
+                <h2 class="text-xl font-bold mb-4">作业与考试</h2>
+                <button id="add-homework-btn" class="btn btn-success btn-lg mb-4">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="12" y1="5" x2="12" y2="19"></line>
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                    </svg>
+                    添加作业
+                </button>
+                <div id="homework-list" class="space-y-4">
+                    <!-- 作业列表将通过JS动态生成 -->
+                </div>
+            </div>
+
+            <!-- 复习计划 -->
+            <div class="card">
+                <h2 class="text-xl font-bold mb-4">复习计划</h2>
+                <button id="add-review-btn" class="btn btn-info btn-lg mb-4">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="12" y1="5" x2="12" y2="19"></line>
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                    </svg>
+                    添加复习计划
+                </button>
+                <div id="review-list" class="space-y-4">
+                    <!-- 复习计划将通过JS动态生成 -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 模态框 -->
+    <div id="modal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center hidden">
+        <div class="bg-white dark:bg-gray-800 p-6 rounded-lg w-full max-w-md shadow-lg">
+            <div class="flex justify-between items-center mb-4">
+                <h3 id="modal-title" class="text-xl font-bold">添加作业</h3>
+                <button id="close-modal" class="text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200">×</button>
+            </div>
+            <form id="modal-form">
+                <!-- 表单内容将通过JS动态生成 -->
+            </form>
+        </div>
+    </div>
+
+    <script src="js/utils.js"></script>
+    <script src="js/study.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

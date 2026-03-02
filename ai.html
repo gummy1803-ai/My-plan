@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>智能助手 - 大学生日常计划</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dark-mode.css">
+</head>
+<body class="light">
+    <!-- 导航栏 -->
+    <nav class="nav">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">📅 大学生日常计划</a>
+            <div class="nav-menu">
+                <a href="index.html" class="nav-item">首页</a>
+                <a href="tasks.html" class="nav-item">任务管理</a>
+                <a href="calendar.html" class="nav-item">日历视图</a>
+                <a href="study.html" class="nav-item">学习管理</a>
+                <a href="social.html" class="nav-item">社交协作</a>
+                <a href="goals.html" class="nav-item">伟大目标</a>
+                <a href="reflections.html" class="nav-item">事后反思</a>
+                <a href="stats.html" class="nav-item">数据统计</a>
+                <a href="ai.html" class="nav-item active">智能助手</a>
+            </div>
+            <div class="flex gap-4">
+                <button id="theme-toggle" class="btn btn-outline">
+                    🌙 切换主题
+                </button>
+                <button id="backup-btn" class="btn btn-primary">
+                    💾 导出数据
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 智能助手内容 -->
+    <div class="container">
+        <div class="page-header">
+            <h1 class="page-title">🤖 智能助手</h1>
+            <p class="page-subtitle">AI智能分析，帮你安排任务</p>
+        </div>
+        
+        <!-- 智能任务分析 -->
+        <div class="card mb-6">
+            <h2 class="text-2xl font-bold mb-4">📝 智能任务分析</h2>
+            <p class="text-gray-600 dark:text-gray-400 mb-4">描述你的任务或计划，AI会帮你分析并自动安排到任务表中</p>
+            
+            <div class="space-y-4">
+                <textarea 
+                    id="task-input" 
+                    class="w-full p-4 border-2 border-gray-200 dark:border-gray-600 rounded-xl text-lg focus:border-primary focus:outline-none dark:bg-gray-700 dark:text-white resize-none"
+                    rows="4"
+                    placeholder="例如：下周一上午9点有一场高等数学考试，需要复习3天，每天2小时..."></textarea>
+                
+                <div class="flex flex-wrap gap-3">
+                    <button id="analyze-btn" class="btn btn-primary btn-lg">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <path d="m21 21-4.35-4.35"></path>
+                        </svg>
+                        分析并安排任务
+                    </button>
+                    <button id="clear-btn" class="btn btn-outline">
+                        清空
+                    </button>
+                </div>
+            </div>
+            
+            <!-- 分析结果 -->
+            <div id="analysis-result" class="mt-6 hidden">
+                <!-- 分析结果将在这里显示 -->
+            </div>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- AI计划建议 -->
+            <div class="card">
+                <h2 class="text-xl font-bold mb-4">💡 AI计划建议</h2>
+                <div id="ai-suggestions" class="p-4 rounded-lg bg-gray-100 dark:bg-gray-700 min-h-[200px]">
+                    <!-- AI建议将通过JS动态生成 -->
+                </div>
+                <button id="generate-suggestions-btn" class="mt-4 btn btn-warning btn-lg w-full">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="23 4 23 10 17 10"></polyline>
+                        <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+                    </svg>
+                    生成新建议
+                </button>
+            </div>
+
+            <!-- 语音输入 -->
+            <div class="card">
+                <h2 class="text-xl font-bold mb-4">🎤 语音输入</h2>
+                <p class="text-gray-600 dark:text-gray-400 mb-4">说出你要添加的任务</p>
+                <button id="voice-input-btn" class="btn btn-pink btn-lg w-full mb-4">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+                        <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                        <line x1="12" y1="19" x2="12" y2="23"></line>
+                        <line x1="8" y1="23" x2="16" y2="23"></line>
+                    </svg>
+                    开始语音输入
+                </button>
+                <div id="voice-result" class="p-4 rounded-lg bg-gray-100 dark:bg-gray-700 min-h-[100px]">
+                    <p class="text-gray-500 dark:text-gray-400 text-center">语音输入结果将显示在这里</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/utils.js"></script>
+    <script src="js/ai.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

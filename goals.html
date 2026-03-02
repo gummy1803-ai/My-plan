@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>伟大目标 - 大学生日常计划</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dark-mode.css">
+</head>
+<body class="light">
+    <!-- 导航栏 -->
+    <nav class="nav">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">📅 大学生日常计划</a>
+            <div class="nav-menu">
+                <a href="index.html" class="nav-item">首页</a>
+                <a href="tasks.html" class="nav-item">任务管理</a>
+                <a href="calendar.html" class="nav-item">日历视图</a>
+                <a href="study.html" class="nav-item">学习管理</a>
+                <a href="social.html" class="nav-item">社交协作</a>
+                <a href="goals.html" class="nav-item active">伟大目标</a>
+                <a href="reflections.html" class="nav-item">事后反思</a>
+                <a href="stats.html" class="nav-item">数据统计</a>
+                <a href="ai.html" class="nav-item">智能助手</a>
+            </div>
+            <div class="flex gap-4">
+                <button id="theme-toggle" class="btn btn-outline">
+                    🌙 切换主题
+                </button>
+                <button id="backup-btn" class="btn btn-primary">
+                    💾 导出数据
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 伟大目标内容 -->
+    <div class="container">
+        <div class="page-header">
+            <h1 class="page-title">🏆 伟大目标</h1>
+            <p class="page-subtitle">记录你的最高成就和终极目标</p>
+        </div>
+
+        <!-- 领奖台 -->
+        <div class="podium-container">
+            <div class="podium">
+                <!-- 第二名 -->
+                <div class="podium-position position-2">
+                    <div class="podium-number">2</div>
+                    <div class="podium-content" id="podium-2" onclick="editPodium(2)">
+                        <div class="podium-placeholder">
+                            <div class="podium-icon">🥈</div>
+                            <div class="podium-text">点击添加目标</div>
+                        </div>
+                    </div>
+                    <div class="podium-base base-2"></div>
+                </div>
+
+                <!-- 第一名 -->
+                <div class="podium-position position-1">
+                    <div class="podium-number">1</div>
+                    <div class="podium-content" id="podium-1" onclick="editPodium(1)">
+                        <div class="podium-placeholder">
+                            <div class="podium-icon">🥇</div>
+                            <div class="podium-text">点击添加目标</div>
+                        </div>
+                    </div>
+                    <div class="podium-base base-1"></div>
+                </div>
+
+                <!-- 第三名 -->
+                <div class="podium-position position-3">
+                    <div class="podium-number">3</div>
+                    <div class="podium-content" id="podium-3" onclick="editPodium(3)">
+                        <div class="podium-placeholder">
+                            <div class="podium-icon">🥉</div>
+                            <div class="podium-text">点击添加目标</div>
+                        </div>
+                    </div>
+                    <div class="podium-base base-3"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 目标说明 -->
+        <div class="card mt-6">
+            <h3 class="text-xl font-bold mb-4">📋 使用说明</h3>
+            <ul class="space-y-2 text-gray-600 dark:text-gray-400">
+                <li>• 点击领奖台上的位置添加或编辑目标</li>
+                <li>• 可以添加图片或对话内容</li>
+                <li>• 第一名代表最重要的目标</li>
+                <li>• 第二、三名代表次要目标</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 模态框 -->
+    <div id="modal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center hidden">
+        <div class="bg-white dark:bg-gray-800 p-6 rounded-lg w-full max-w-lg shadow-lg">
+            <div class="flex justify-between items-center mb-4">
+                <h3 id="modal-title" class="text-xl font-bold">编辑目标</h3>
+                <button id="close-modal" class="text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 text-2xl">×</button>
+            </div>
+            <form id="modal-form">
+                <!-- 表单内容将通过JS动态生成 -->
+            </form>
+        </div>
+    </div>
+
+    <script src="js/utils.js?v=3"></script>
+    <script src="js/goals.js?v=3"></script>
+    <script src="js/main.js?v=3"></script>
+</body>
+</html>

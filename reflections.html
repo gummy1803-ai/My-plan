@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>事后反思 - 大学生日常计划</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dark-mode.css">
+</head>
+<body class="light">
+    <!-- 导航栏 -->
+    <nav class="nav">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">📅 大学生日常计划</a>
+            <div class="nav-menu">
+                <a href="index.html" class="nav-item">首页</a>
+                <a href="tasks.html" class="nav-item">任务管理</a>
+                <a href="calendar.html" class="nav-item">日历视图</a>
+                <a href="study.html" class="nav-item">学习管理</a>
+                <a href="social.html" class="nav-item">社交协作</a>
+                <a href="goals.html" class="nav-item">伟大目标</a>
+                <a href="reflections.html" class="nav-item active">事后反思</a>
+                <a href="stats.html" class="nav-item">数据统计</a>
+                <a href="ai.html" class="nav-item">智能助手</a>
+            </div>
+            <div class="flex gap-4">
+                <button id="theme-toggle" class="btn btn-outline">
+                    🌙 切换主题
+                </button>
+                <button id="backup-btn" class="btn btn-primary">
+                    💾 导出数据
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 事后反思内容 -->
+    <div class="container">
+        <div class="page-header">
+            <h1 class="page-title">📝 事后反思</h1>
+            <p class="page-subtitle">从已完成的事情中选择，写下你的反思</p>
+        </div>
+
+        <!-- 已完成任务列表 -->
+        <div class="card mb-6">
+            <h2 class="text-xl font-bold mb-4">✅ 已完成任务</h2>
+            <div id="completed-tasks-list" class="space-y-4">
+                <!-- 已完成任务将通过JS动态生成 -->
+            </div>
+        </div>
+
+        <!-- 反思记录 -->
+        <div class="card">
+            <h2 class="text-xl font-bold mb-4">📋 反思记录</h2>
+            <div id="reflections-list" class="space-y-4">
+                <!-- 反思记录将通过JS动态生成 -->
+            </div>
+        </div>
+    </div>
+
+    <!-- 模态框 -->
+    <div id="modal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center hidden">
+        <div class="bg-white dark:bg-gray-800 p-6 rounded-lg w-full max-w-lg shadow-lg">
+            <div class="flex justify-between items-center mb-4">
+                <h3 id="modal-title" class="text-xl font-bold">添加反思</h3>
+                <button id="close-modal" class="text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 text-2xl">×</button>
+            </div>
+            <form id="modal-form">
+                <!-- 表单内容将通过JS动态生成 -->
+            </form>
+        </div>
+    </div>
+
+    <script src="js/utils.js?v=3"></script>
+    <script src="js/reflections.js?v=3"></script>
+    <script src="js/main.js?v=3"></script>
+</body>
+</html>
